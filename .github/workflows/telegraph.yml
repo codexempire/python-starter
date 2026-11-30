@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   update-dependencies:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == 'refs/heads/test/telegraph-paid-flask' && github.run_attempt == 1
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -25,9 +25,13 @@ jobs:
         uses: borodedamie/telegraph-pr-agent@c1110e7754747f7161a66e1bce7b05f3e851f7d0
         with:
           draft-prs: "true"
-          model-cutoff: ${{ vars.MODEL_CUTOFF }}
+          max-price-per-call-usdc: "0.10"
+          budget-cap-usdc: "0.10"
+          max-free-prs: "0"
+          # Assumed cutoff for this fixture, between the two Flask releases.
+          model-cutoff: "2026-02-01"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAPH_EVM_PRIVATE_KEY: ${{ secrets.TELEGRAPH_EVM_PRIVATE_KEY }}
-          MODEL_CUTOFF_SOURCE_URL: ${{ vars.MODEL_CUTOFF_SOURCE_URL }}
+          MODEL_CUTOFF_SOURCE_URL: https://pypi.org/project/Flask/#history
           MODEL_CUTOFF_STATUS: team-assumed
