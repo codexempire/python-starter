@@ -27,9 +27,10 @@ jobs:
           draft-prs: "true"
           max-price-per-call-usdc: "0.10"
           budget-cap-usdc: "0.10"
-          max-free-prs: "0"
-          # Assumed cutoff for this fixture, between the two Flask releases.
-          model-cutoff: "2026-02-01"
+          max-free-prs: "1"
+          preferred-miner-id: "0"
+          # Assumed cutoff covering Flask 3.1.3 for the free PR test.
+          model-cutoff: "2026-03-01"
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TELEGRAPH_EVM_PRIVATE_KEY: ${{ secrets.TELEGRAPH_EVM_PRIVATE_KEY }}
