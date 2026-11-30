@@ -1,0 +1,33 @@
+name: Telegraph dependency updates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegraph-dependency-updates
+  cancel-in-progress: false
+
+jobs:
+  update-dependencies:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          persist-credentials: false
+      - name: Assess dependencies and open draft PRs
+        uses: borodedamie/telegraph-pr-agent@c1110e7754747f7161a66e1bce7b05f3e851f7d0
+        with:
+          draft-prs: "true"
+          model-cutoff: ${{ vars.MODEL_CUTOFF }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAPH_EVM_PRIVATE_KEY: ${{ secrets.TELEGRAPH_EVM_PRIVATE_KEY }}
+          MODEL_CUTOFF_SOURCE_URL: ${{ vars.MODEL_CUTOFF_SOURCE_URL }}
+          MODEL_CUTOFF_STATUS: team-assumed
